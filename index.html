@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Do I Stand? | Financial check for small service businesses</title>
+<style>
+  :root {
+    --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --bg: #f7f8fb; --card: #ffffff;
+    --brand: #1d4ed8; --green: #16a34a; --yellow: #ca8a04; --red: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+  header h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .card h2 { font-size: 17px; margin: 0 0 4px; }
+  .card .intro { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .field { display: grid; grid-template-columns: 1fr 160px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .field:first-of-type { border-top: 0; }
+  .field label { font-weight: 600; font-size: 15px; }
+  .field small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+  .money { position: relative; }
+  .money span { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .money input { width: 100%; font-size: 16px; padding: 10px 10px 10px 24px; border: 1px solid #d1d5db; border-radius: 10px; }
+  .money input:focus { outline: 2px solid var(--brand); border-color: transparent; }
+  .bad { border-color: var(--red) !important; }
+  .btn { width: 100%; margin-top: 18px; font-size: 17px; padding: 14px; border: 0; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 600; cursor: pointer; }
+  .btn:hover { filter: brightness(1.05); }
+  .errors { color: var(--red); font-size: 14px; margin-top: 10px; display: none; }
+  .verdict { border-radius: 14px; padding: 20px; color: #fff; display: none; }
+  .verdict.green { background: var(--green); } .verdict.yellow { background: var(--yellow); } .verdict.red { background: var(--red); }
+  .verdict h2 { margin: 0; font-size: 22px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+  .stat { background: rgba(255,255,255,.18); border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 18px; }
+  .stat span { font-size: 13px; opacity: .95; }
+  .metric { display: grid; grid-template-columns: 14px 1fr auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: start; }
+  .metric:first-child { border-top: 0; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 6px; }
+  .dot.green { background: var(--green); } .dot.yellow { background: var(--yellow); } .dot.red { background: var(--red); } .dot.na { background: #9ca3af; }
+  .metric h3 { margin: 0; font-size: 15px; }
+  .metric p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  .metric .val { font-weight: 700; font-size: 16px; white-space: nowrap; }
+  .foot { color: var(--muted); font-size: 12px; margin-top: 22px; }
+  @media (max-width: 560px) {
+    .field { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Where do I stand?</h1>
+    <p>Enter your numbers. You get the same checks a lender or bookkeeper runs first, in plain English.</p>
+  </header>
+
+  <form id="form" class="card" autocomplete="off" novalidate>
+    <h2>Cash and what people owe you</h2>
+    <p class="intro">Use today's numbers.</p>
+    <div class="field"><label for="cash">Cash in the bank<small>Checking and savings together</small></label><div class="money"><span>$</span><input id="cash" inputmode="decimal" placeholder="0"></div></div>
+    <div class="field"><label for="receivables">Money customers owe you<small>Invoices sent, not paid yet</small></label><div class="money"><span>$</span><input id="receivables" inputmode="decimal" placeholder="0"></div></div>
+    <div class="field"><label for="currentLiab">Bills and debts due within 12 months<small>Credit cards, supplier bills, loan payments due this year</small></label><div class="money"><span>$</span><input id="currentLiab" inputmode="decimal" placeholder="0"></div></div>
+    <div class="field"><label for="bills30">Bills due in the next 30 days<small>What must go out before your next big payment</small></label><div class="money"><span>$</span><input id="bills30" inputmode="decimal" placeholder="0"></div></div>
+    <div class="field"><label for="debt">Long-term debt<small>Loans due after 12 months. Leave blank if none</small></label><div class="money"><span>$</span><input id="debt" inputmode="decimal" placeholder="0"></div></div>
+  </form>
+
+  <form class="card" id="form2" autocomplete="off" novalidate>
+    <h2>Monthly income and costs</h2>
+    <p class="intro">Average of the last 3 months.</p>
+    <div class="field"><label for="revenue">Revenue per month<small>Everything customers paid you</small></label><div class="money"><span>$</span><input id="revenue" inputmode="decimal" placeholder="0"></div></div>
+    <div class="field"><label for="opCosts">Business costs per month<small>Rent, software, insurance, supplies, fuel, subcontractors. Not your pay</small></label><div class="money"><span>$</span><input id="opCosts" inputmode="decimal" placeholder="0"></div></div>
+    <div class="field"><label for="ownerPay">What you pay yourself per month<small>Your take-home from the business</small></label><div class="money"><span>$</span><input id="ownerPay" inputmode="decimal" placeholder="0"></div></div>
+    <button class="btn" id="check" type="button">Show me where I stand</button>
+    <div class="errors" id="errors">Please use plain numbers with no minus signs, like 1250 or 1250.50.</div>
+  </form>
+
+  <section id="out" style="display:none">
+    <div class="verdict" id="verdict"><h2 id="vtitle"></h2>
+      <div class="stats">
+        <div class="stat"><b id="s-cash"></b><span>Cash in the bank</span></div>
+        <div class="stat"><b id="s-wc"></b><span>Working capital (cash + owed to you, minus due within 12 months)</span></div>
+        <div class="stat"><b id="s-op"></b><span>Profit per month before your pay</span></div>
+        <div class="stat"><b id="s-net"></b><span>Profit per month after your pay</span></div>
+      </div>
+    </div>
+    <div class="card" id="metrics"><h2>The checks</h2><p class="intro">Green is healthy, yellow is watch, red needs action. These are rules of thumb for small service businesses, not industry averages.</p></div>
+    <p class="foot">Works from the numbers you type. Nothing is saved or sent anywhere. This is a screening tool, not financial advice. For a real decision, ask a bookkeeper or accountant to check the numbers.</p>
+  </section>
+</div>
+
+<script src="calc.js"></script>
+<script>
+  const ids = ['cash','receivables','currentLiab','bills30','debt','revenue','opCosts','ownerPay'];
+  const money = n => (n < 0 ? '-' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+
+  document.getElementById('check').addEventListener('click', () => {
+    const raw = {};
+    ids.forEach(id => raw[id] = document.getElementById(id).value.replace(/[$,\s]/g, ''));
+    const bad = WhereDoIStand.validate(raw);
+    ids.forEach(id => document.getElementById(id).classList.toggle('bad', bad.includes(id)));
+    document.getElementById('errors').style.display = bad.length ? 'block' : 'none';
+    if (bad.length) return;
+
+    const r = WhereDoIStand.calculate(raw);
+    const v = document.getElementById('verdict');
+    v.className = 'verdict ' + r.overall.level;
+    v.style.display = 'block';
+    document.getElementById('vtitle').textContent = r.overall.title;
+    document.getElementById('s-cash').textContent = money(r.headline.cashPosition);
+    document.getElementById('s-wc').textContent = money(r.headline.workingCapital);
+    document.getElementById('s-op').textContent = money(r.headline.monthlyOperatingProfit);
+    document.getElementById('s-net').textContent = money(r.headline.monthlyAfterOwner);
+
+    const box = document.getElementById('metrics');
+    box.querySelectorAll('.metric').forEach(n => n.remove());
+    for (const m of r.metrics) {
+      const row = document.createElement('div');
+      row.className = 'metric';
+      row.innerHTML = `<span class="dot ${m.status}"></span><div><h3></h3><p></p></div><div class="val"></div>`;
+      row.querySelector('h3').textContent = m.label;
+      row.querySelector('p').textContent = m.meaning;
+      row.querySelector('.val').textContent = m.display;
+      box.appendChild(row);
+    }
+    document.getElementById('out').style.display = 'block';
+    document.getElementById('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+</body>
+</html>
