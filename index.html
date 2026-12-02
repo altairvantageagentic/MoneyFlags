@@ -12,13 +12,14 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
-  header h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.01em; }
   header p { margin: 0; color: var(--muted); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; background: #e0e7ff; color: var(--brand); padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
   .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
-  .card h2 { font-size: 17px; margin: 0 0 4px; }
-  .card .intro { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+  .card h2 { font-size: 17px; margin: 8px 0 4px; }
+  .card h2:first-child { margin-top: 0; }
+  .card .intro { color: var(--muted); font-size: 14px; margin: 0 0 6px; }
   .field { display: grid; grid-template-columns: 1fr 160px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
-  .field:first-of-type { border-top: 0; }
   .field label { font-weight: 600; font-size: 15px; }
   .field small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
   .money { position: relative; }
@@ -29,7 +30,7 @@
   .btn { width: 100%; margin-top: 18px; font-size: 17px; padding: 14px; border: 0; border-radius: 12px; background: var(--brand); color: #fff; font-weight: 600; cursor: pointer; }
   .btn:hover { filter: brightness(1.05); }
   .errors { color: var(--red); font-size: 14px; margin-top: 10px; display: none; }
-  .verdict { border-radius: 14px; padding: 20px; color: #fff; display: none; }
+  .verdict { border-radius: 14px; padding: 20px; color: #fff; display: none; margin-top: 18px; }
   .verdict.green { background: var(--green); } .verdict.yellow { background: var(--yellow); } .verdict.red { background: var(--red); }
   .verdict h2 { margin: 0; font-size: 22px; }
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
@@ -48,31 +49,37 @@
     .field { grid-template-columns: 1fr; }
     .stats { grid-template-columns: 1fr; }
   }
+  @media print {
+    body { background: #fff; }
+    .btn, .errors { display: none; }
+    .card, .verdict { box-shadow: none; break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <span class="tag">Free beta</span>
     <h1>Where do I stand?</h1>
-    <p>Enter your numbers. You get the same checks a lender or bookkeeper runs first, in plain English.</p>
+    <p>For small service businesses: plumbers, electricians, cleaners, consultants and other owners who want to know if the business is okay. Enter your numbers and get the checks a lender or bookkeeper runs first, in plain English.</p>
   </header>
 
   <form id="form" class="card" autocomplete="off" novalidate>
-    <h2>Cash and what people owe you</h2>
+    <h2>1. Cash and what people owe you</h2>
     <p class="intro">Use today's numbers.</p>
     <div class="field"><label for="cash">Cash in the bank<small>Checking and savings together</small></label><div class="money"><span>$</span><input id="cash" inputmode="decimal" placeholder="0"></div></div>
     <div class="field"><label for="receivables">Money customers owe you<small>Invoices sent, not paid yet</small></label><div class="money"><span>$</span><input id="receivables" inputmode="decimal" placeholder="0"></div></div>
     <div class="field"><label for="currentLiab">Bills and debts due within 12 months<small>Credit cards, supplier bills, loan payments due this year</small></label><div class="money"><span>$</span><input id="currentLiab" inputmode="decimal" placeholder="0"></div></div>
     <div class="field"><label for="bills30">Bills due in the next 30 days<small>What must go out before your next big payment</small></label><div class="money"><span>$</span><input id="bills30" inputmode="decimal" placeholder="0"></div></div>
     <div class="field"><label for="debt">Long-term debt<small>Loans due after 12 months. Leave blank if none</small></label><div class="money"><span>$</span><input id="debt" inputmode="decimal" placeholder="0"></div></div>
-  </form>
 
-  <form class="card" id="form2" autocomplete="off" novalidate>
-    <h2>Monthly income and costs</h2>
+    <h2 style="margin-top:22px">2. Monthly income, costs and loans</h2>
     <p class="intro">Average of the last 3 months.</p>
     <div class="field"><label for="revenue">Revenue per month<small>Everything customers paid you</small></label><div class="money"><span>$</span><input id="revenue" inputmode="decimal" placeholder="0"></div></div>
-    <div class="field"><label for="opCosts">Business costs per month<small>Rent, software, insurance, supplies, fuel, subcontractors. Not your pay</small></label><div class="money"><span>$</span><input id="opCosts" inputmode="decimal" placeholder="0"></div></div>
+    <div class="field"><label for="opCosts">Business costs per month<small>Rent, software, insurance, supplies, fuel, subcontractors. Not your pay. Include depreciation here if your bookkeeper tracks it</small></label><div class="money"><span>$</span><input id="opCosts" inputmode="decimal" placeholder="0"></div></div>
     <div class="field"><label for="ownerPay">What you pay yourself per month<small>Your take-home from the business</small></label><div class="money"><span>$</span><input id="ownerPay" inputmode="decimal" placeholder="0"></div></div>
+    <div class="field"><label for="loanPay">Loan payments per month<small>Principal and interest on all business loans. Leave blank if none</small></label><div class="money"><span>$</span><input id="loanPay" inputmode="decimal" placeholder="0"></div></div>
+
     <button class="btn" id="check" type="button">Show me where I stand</button>
     <div class="errors" id="errors">Please use plain numbers with no minus signs, like 1250 or 1250.50.</div>
   </form>
@@ -93,7 +100,7 @@
 
 <script src="calc.js"></script>
 <script>
-  const ids = ['cash','receivables','currentLiab','bills30','debt','revenue','opCosts','ownerPay'];
+  const ids = ['cash','receivables','currentLiab','bills30','debt','revenue','opCosts','ownerPay','loanPay'];
   const money = n => (n < 0 ? '-' : '') + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
 
   document.getElementById('check').addEventListener('click', () => {

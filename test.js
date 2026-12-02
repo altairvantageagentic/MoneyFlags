@@ -93,4 +93,34 @@ const get = (r, key) => r.metrics.find(m => m.key === key);
   assert.strictEqual(get(r, 'netMargin').status, 'red');
 }
 
-console.log('VERDICT: PASS - all calculation tests passed (cases A-F).');
+// Case G: loan payments cover check
+// op profit = 1000; loan payments = 2000 -> 0.5x (red)
+{
+  const r = calculate({ revenue: 10000, opCosts: 9000, loanPay: 2000, cash: 50000 });
+  near(get(r, 'loanCoverage').value, 0.5);
+  assert.strictEqual(get(r, 'loanCoverage').status, 'red');
+}
+
+// Case H: loan payments exactly at the 1.25x line -> green
+// op profit = 5000; loan payments = 4000 -> 1.25x
+{
+  const r = calculate({ revenue: 10000, opCosts: 5000, loanPay: 4000, cash: 50000 });
+  near(get(r, 'loanCoverage').value, 1.25);
+  assert.strictEqual(get(r, 'loanCoverage').status, 'green');
+}
+
+// Case I: no loan payments -> not counted against the business
+{
+  const r = calculate({ revenue: 10000, opCosts: 5000, loanPay: 0 });
+  assert.strictEqual(get(r, 'loanCoverage').display, 'No loan payments');
+  assert.strictEqual(get(r, 'loanCoverage').status, 'green');
+}
+
+// Case J: loan payments with negative operating profit -> red, no crash
+{
+  const r = calculate({ revenue: 5000, opCosts: 6000, loanPay: 1000, cash: 1000 });
+  assert.strictEqual(get(r, 'loanCoverage').status, 'red');
+  assert.strictEqual(get(r, 'loanCoverage').display, 'Profit is negative');
+}
+
+console.log('VERDICT: PASS - all calculation tests passed (cases A-J).');

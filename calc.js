@@ -22,7 +22,7 @@
 
   function validate(raw) {
     const errors = [];
-    for (const k of ['cash', 'receivables', 'currentLiab', 'bills30', 'revenue', 'opCosts', 'ownerPay', 'debt']) {
+    for (const k of ['cash', 'receivables', 'currentLiab', 'bills30', 'revenue', 'opCosts', 'ownerPay', 'debt', 'loanPay']) {
       const v = raw[k];
       if (v !== '' && v !== null && v !== undefined && (!Number.isFinite(Number(v)) || Number(v) < 0)) {
         errors.push(k);
@@ -53,6 +53,7 @@
       opCosts: num(raw.opCosts),
       ownerPay: num(raw.ownerPay),
       debt: num(raw.debt),
+      loanPay: num(raw.loanPay),
     };
 
     const hasRevenue = i.revenue > 0;
@@ -84,6 +85,12 @@
       debtToProfit = annualOpProfit > 0 ? i.debt / annualOpProfit : Infinity;
     }
 
+    // Lender check: monthly operating profit (before owner pay) / monthly loan payments
+    let loanCoverage = null;
+    if (i.loanPay > 0) {
+      loanCoverage = operatingProfit > 0 ? operatingProfit / i.loanPay : Infinity;
+    }
+
     const metrics = [
       {
         key: 'currentRatio',
@@ -107,7 +114,7 @@
         value: runway,
         display: runway === null ? 'Not burning cash' : runway.toFixed(1) + ' months',
         status: runway === null ? 'green' : status(runway, 3, 1, true),
-        meaning: 'If revenue stopped tomorrow, how many months would the cash last? Under 1 month is an emergency.',
+        meaning: 'If revenue stopped tomorrow, how many months would the cash last? Under 1 month is an emergency. Assumes customers keep paying on time.',
       },
       {
         key: 'operatingMargin',
@@ -140,6 +147,14 @@
         display: i.debt === 0 ? 'No long-term debt' : (debtToProfit === Infinity ? 'Profit is negative' : debtToProfit.toFixed(1) + 'x'),
         status: i.debt === 0 ? 'green' : (debtToProfit === Infinity ? 'red' : status(debtToProfit, 2, 4, false)),
         meaning: 'How many years of operating profit it would take to repay your long-term debt. Under 2 years is comfortable.',
+      },
+      {
+        key: 'loanCoverage',
+        label: 'Profit vs. loan payments',
+        value: loanCoverage,
+        display: loanCoverage === null ? 'No loan payments' : (loanCoverage === Infinity ? 'Profit is negative' : loanCoverage.toFixed(2) + 'x'),
+        status: loanCoverage === null ? 'green' : (loanCoverage === Infinity ? 'red' : status(loanCoverage, 1.25, 1.0, true)),
+        meaning: 'Does your monthly profit (before your own pay) cover your monthly loan payments? Lenders want 1.25x or higher.',
       },
     ];
 
